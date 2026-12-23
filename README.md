@@ -2,7 +2,7 @@
 
 Paste a list of CINs and LLPINs to see what each one means.
 
-**Live:** https://your-link.vercel.app
+**Live:** [https://file-sure-pi.vercel.app/]
 
 ## Run locally
     npm install
