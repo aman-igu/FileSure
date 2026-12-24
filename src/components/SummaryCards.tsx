@@ -6,33 +6,24 @@ interface SummaryCardsProps {
   llps: number;
 }
 
-function SummaryCards({
-  total,
-  valid,
-  invalid,
-  companies,
-  llps,
-}: SummaryCardsProps) {
-  const cards = [
-    { title: "Total Identifiers", value: total, color: "text-slate-900" },
-    { title: "Valid", value: valid, color: "text-green-600" },
-    { title: "Invalid", value: invalid, color: "text-red-600" },
-    { title: "Companies", value: companies, color: "text-blue-600" },
-    { title: "LLPs", value: llps, color: "text-purple-600" },
-  ];
+function SummaryCards({ total, valid, invalid, companies, llps }: SummaryCardsProps) {
+  const stats = [
+    ["Total", total, "text-slate-900"],
+    ["Valid", valid, "text-green-700"],
+    ["Invalid", invalid, "text-red-700"],
+    ["Companies", companies, "text-slate-900"],
+    ["LLPs", llps, "text-slate-900"],
+  ] as const;
 
   return (
-    <div className="grid grid-cols-3 gap-2 sm:grid-cols-5 sm:gap-4">
-      {cards.map((card) => (
-        <div
-          key={card.title}
-          className="rounded-lg border border-slate-200 bg-white px-3 py-2 shadow-sm sm:px-4 sm:py-3"
-        >
-          <p className="text-xs text-slate-500">{card.title}</p>
-          <p className={`text-xl font-bold sm:text-2xl ${card.color}`}>{card.value}</p>
+    <dl className="flex flex-wrap gap-x-8 gap-y-2 rounded-md border border-slate-300 bg-white px-4 py-3">
+      {stats.map(([label, value, color]) => (
+        <div key={label} className="flex items-baseline gap-2">
+          <dt className="text-sm text-slate-500">{label}</dt>
+          <dd className={`font-mono text-lg font-bold ${color}`}>{value}</dd>
         </div>
       ))}
-    </div>
+    </dl>
   );
 }
 
