@@ -23,6 +23,3 @@ An LLPIN (AAA-1234) doesn't encode state, year, type or listing.
 ## Limitations
 - Checks format only, not whether the entity exists.
 - State and type codes come from third-party sources, not an official MCA specification.
-
-## Sources
-- (add the links you actually checked)
